@@ -10,7 +10,19 @@ The overall pipeline consists of 4 steps:
 
 ### Step 1: Data Preparation
 
-> TODO: To be supplemented.
+1. Please download whole-slide images (WSIs) from [TCGA](https://www.cancer.gov/ccg/research/genome-sequencing/tcga), and follow the preprocessing scripts provided by [CLAM](https://github.com/mahmoodlab/CLAM) to perform tissue segmentation and extract WSI patches.
+
+2. Navigate to the tokenizer directory and convert extracted patches into `.npy` files:
+
+```bash
+cd tokenizer/tokenizer_image_finetune
+
+python preprocess_extract_patches_to_npy.py
+
+python preprocess_aggregate_npys_to_npz.py
+```
+
+3. Please download the RNA embeddings from [RNA-CDM](https://www.nature.com/articles/s41551-024-01193-8) .
 
 ### Step 2: Inference
 
@@ -119,9 +131,25 @@ The model is trained on TCGA WSI data with paired RNA expression profiles:
 - **TCGA projects used**: TCGA-GBM, TCGA-CESC, TCGA-COAD, TCGA-KIRP, TCGA-LUAD, TCGA-ALL.
 
 ## Checkpoints
-
+> TODO: we will release the chekpoints.
 | Checkpoint | Description | Path |
 |---|---|---|
 | VQ-VAE | Pre-trained tokenizer | `tokenizer/tokenizer_image_finetune/output/exp-msvr10p1-4096-v2/best_ckpt.pt` |
 | Causal MeanFlow | Trained flow-matching model | `Causal_MeanFlow/checkpoints/causal_mean_flow.pt` |
 | GeneVAR | Trained autoregressive model | `local_output_grad_p1/ar-ckpt-last.pth` |
+
+## Acknowledge
+
+We sincerely acknowledge the contributions of RNA-CDM, VAR, ImageFolder, and MeanFlow, which have greatly facilitated our research.
+
+## Citation
+
+If you find this work useful, please consider citing:
+```bibtex
+@inproceedings{zhao2026genevar,
+  title={GeneVAR: Causal MeanFlow for Autoregressive Gene-to-WSI Tile Synthesis},
+  author={Zhao, Jianwei and Yang, Fan and Li, Xin and Zhai, Qiang and Luo, Ao and Ren, Ziqi and Jiao, Zhicheng and Cheng, Hong},
+  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  pages={34116--34125},
+  year={2026}
+}
